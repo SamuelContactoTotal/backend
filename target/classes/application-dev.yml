@@ -1,0 +1,53 @@
+# Development Profile Configuration
+# This profile is specifically for local development with DevTools
+
+server:
+  port: 8080
+
+spring:
+  # DevTools Configuration
+  devtools:
+    restart:
+      enabled: true
+      # Additional paths to watch for changes
+      additional-paths:
+        - src/main/java
+        - src/main/resources
+      # Paths to exclude from triggering restart (static resources, templates)
+      exclude: static/**,public/**,templates/**,**/*.html,**/*.css,**/*.js
+      # Poll interval for classpath changes (in milliseconds)
+      poll-interval: 1000
+      # Quiet period before restart (in milliseconds)
+      quiet-period: 400
+      # Trigger file to manually control restart
+      # Create/modify this file to trigger restart: .reloadtrigger
+      trigger-file: .reloadtrigger
+    livereload:
+      enabled: true
+      # LiveReload server port
+      port: 35729
+    add-properties: true
+
+  # JPA Configuration for Development
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+# Logging Configuration for Development
+logging:
+  level:
+    root: INFO
+    com.callcenter: DEBUG
+    com.callcenter.controller.WebSocketController: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.messaging: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+
+# Note: All other configurations (datasource, jwt, freeswitch, etc.) are inherited from application.yml

@@ -1,0 +1,106 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: callcenter-backend
+
+  # Enable colored output
+  output:
+    ansi:
+      enabled: ALWAYS
+
+  # Banner
+  banner:
+    location: classpath:banner.txt
+
+  # DevTools Configuration (disabled by default for production safety)
+  devtools:
+    restart:
+      enabled: false
+    livereload:
+      enabled: false
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/callcenter_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: callcenter_user
+    password: ${DB_PASSWORD:callcenter_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: false
+        use_sql_comments: false
+    open-in-view: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:YourSecretKeyMustBeAtLeast256BitsLongForHS256AlgorithmToWorkProperlyAndSecurely}
+  expiration: 86400000 # 24 hours in milliseconds
+
+# FreeSWITCH Configuration
+freeswitch:
+  esl:
+    host: ${FREESWITCH_HOST:3.141.174.202}
+    port: ${FREESWITCH_PORT:8021}
+    password: ${FREESWITCH_PASSWORD:JambonzR0ck$}
+  verto:
+    websocket-url: ${VERTO_WS_URL:ws://localhost:8081}
+  ws:
+    url: ${FREESWITCH_WS_URL:ws://localhost:5066}
+
+# WebSocket Configuration
+websocket:
+  allowed-origins: ${WS_ALLOWED_ORIGINS:http://localhost:4200,http://192.168.1.33:4200,https://discador.netlify.app}
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.callcenter: INFO
+    com.callcenter.controller.WebSocketController: DEBUG
+    org.hibernate.SQL: WARN
+    org.hibernate.type: WARN
+    org.springframework.messaging: WARN
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p ${PID:- } --- [%t] %-40.40logger{39} : %m%n%wEx"
+  file:
+    name: logs/callcenter.log
+    max-size: 10MB
+    max-history: 30
+
+# Application specific configuration
+application:
+  dialer:
+    predictive:
+      schedule-interval: 3000 # milliseconds
+      min-contact-rate: 0.1
+      max-abandon-rate: 0.05
+      max-ratio-multiplier: 3.0
+    progressive:
+      schedule-interval: 5000 # milliseconds
+  recording:
+    enabled: true
+    path: ${RECORDING_PATH:/var/recordings/}
+    format: wav
+    sample-rate: 8000

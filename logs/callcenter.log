@@ -1,0 +1,77 @@
+2025-10-16 14:33:35.222  INFO 2152 --- [restartedMain] com.callcenter.CallCenterApplication     : Starting CallCenterApplication using Java 21.0.8 with PID 2152 (C:\Users\HP\Documents\DISCADOR-1\backend\target\classes started by HP in C:\Users\HP\Documents\DISCADOR-1\backend)
+2025-10-16 14:33:35.239  INFO 2152 --- [restartedMain] com.callcenter.CallCenterApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-10-16 14:33:35.330  INFO 2152 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-10-16 14:33:35.330  INFO 2152 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-10-16 14:33:37.287  INFO 2152 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-16 14:33:37.387  INFO 2152 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 88 ms. Found 6 JPA repository interfaces.
+2025-10-16 14:33:38.528  INFO 2152 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-16 14:33:38.552  INFO 2152 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-16 14:33:38.552  INFO 2152 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-10-16 14:33:38.638  INFO 2152 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-16 14:33:38.639  INFO 2152 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3307 ms
+2025-10-16 14:33:38.924  INFO 2152 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-16 14:33:39.057  INFO 2152 --- [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.4.Final
+2025-10-16 14:33:39.131  INFO 2152 --- [restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-16 14:33:39.539  INFO 2152 --- [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-16 14:33:39.580  INFO 2152 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-16 14:33:39.795  INFO 2152 --- [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@28cf82b6
+2025-10-16 14:33:39.799  INFO 2152 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-16 14:33:39.870  WARN 2152 --- [restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-10-16 14:33:39.872  WARN 2152 --- [restartedMain] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-10-16 14:33:41.153  INFO 2152 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-16 14:33:41.362  INFO 2152 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-16 14:33:41.920  INFO 2152 --- [restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-16 14:33:43.315  INFO 2152 --- [restartedMain] com.callcenter.freeswitch.ESLClient      : FreeSWITCH connection initiated in background
+2025-10-16 14:33:44.262  INFO 2152 --- [restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4ef28079, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@18a2355d, org.springframework.security.web.context.SecurityContextHolderFilter@6326ce0a, org.springframework.security.web.header.HeaderWriterFilter@49b602b9, org.springframework.web.filter.CorsFilter@499b9f97, org.springframework.security.web.authentication.logout.LogoutFilter@6a7deaf0, com.callcenter.security.JwtAuthenticationFilter@6f081b55, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5f96312, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@4a648d86, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@2db7274f, org.springframework.security.web.session.SessionManagementFilter@5e60efd, org.springframework.security.web.access.ExceptionTranslationFilter@501def6b, org.springframework.security.web.access.intercept.AuthorizationFilter@73d4ba40]
+2025-10-16 14:33:44.861  INFO 2152 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2025-10-16 14:33:44.863  INFO 2152 --- [restartedMain] org.springframework.web.SimpLogging      : Starting...
+2025-10-16 14:33:44.865  INFO 2152 --- [restartedMain] org.springframework.web.SimpLogging      : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@f919a20]]
+2025-10-16 14:33:44.866  INFO 2152 --- [restartedMain] org.springframework.web.SimpLogging      : Started.
+2025-10-16 14:33:44.880  INFO 2152 --- [restartedMain] com.callcenter.CallCenterApplication     : Started CallCenterApplication in 10.408 seconds (process running for 12.659)
+2025-10-16 14:33:45.316  INFO 2152 --- [FreeSWITCH-Connect] com.callcenter.freeswitch.ESLClient      : Connecting to FreeSWITCH ESL at 3.148.104.251:8021
+2025-10-16 14:33:47.917  WARN 2152 --- [FreeSWITCH-Connect] o.freeswitch.esl.client.inbound.Client   : Failed to connect to [3.148.104.251:8021]
+2025-10-16 14:33:47.918  WARN 2152 --- [FreeSWITCH-Connect] o.freeswitch.esl.client.inbound.Client   :   * reason: {}
+
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973) ~[na:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.connect(NioClientSocketPipelineSink.java:384) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.processSelectedKeys(NioClientSocketPipelineSink.java:354) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.run(NioClientSocketPipelineSink.java:276) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.util.ThreadRenamingRunnable.run(ThreadRenamingRunnable.java:108) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.util.internal.IoWorkerRunnable.run(IoWorkerRunnable.java:46) ~[netty-3.2.1.Final.jar:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-10-16 14:33:47.924  WARN 2152 --- [pool-4-thread-3] o.j.n.c.SimpleChannelUpstreamHandler     : EXCEPTION, please implement org.freeswitch.esl.client.inbound.InboundClientHandler.exceptionCaught() for proper handling.
+
+java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973) ~[na:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.connect(NioClientSocketPipelineSink.java:384) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.processSelectedKeys(NioClientSocketPipelineSink.java:354) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.channel.socket.nio.NioClientSocketPipelineSink$Boss.run(NioClientSocketPipelineSink.java:276) ~[netty-3.2.1.Final.jar:na]
+	at org.jboss.netty.util.internal.IoWorkerRunnable.run(IoWorkerRunnable.java:46) ~[netty-3.2.1.Final.jar:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2025-10-16 14:33:47.929  WARN 2152 --- [FreeSWITCH-Connect] com.callcenter.freeswitch.ESLClient      : Failed to connect to FreeSWITCH ESL at 3.148.104.251:8021 - Could not connect to 3.148.104.251:8021. Telephony features will not be available.
+2025-10-16 14:34:44.842  INFO 2152 --- [MessageBroker-10] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 0 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(0)-CONNECTED(0)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 0], sockJsScheduler[pool size = 12, active threads = 1, queued tasks = 3, completed tasks = 34]
+2025-10-16 14:53:32.248  INFO 2152 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-16 14:53:32.249  INFO 2152 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-16 14:53:32.252  INFO 2152 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2025-10-16 14:53:32.754 ERROR 2152 --- [http-nio-8080-exec-2] c.callcenter.security.JwtTokenProvider   : JWT token is expired: JWT expired 498752 milliseconds ago at 2025-10-16T19:45:14.000Z. Current time: 2025-10-16T19:53:32.752Z. Allowed clock skew: 0 milliseconds.
+2025-10-16 14:53:33.655 ERROR 2152 --- [http-nio-8080-exec-4] c.callcenter.security.JwtTokenProvider   : JWT token is expired: JWT expired 88024655 milliseconds ago at 2025-10-15T19:26:29.000Z. Current time: 2025-10-16T19:53:33.655Z. Allowed clock skew: 0 milliseconds.
+2025-10-16 14:53:33.754  INFO 2152 --- [http-nio-8080-exec-4] c.callcenter.controller.AuthController   : Login request for user: agente1
+2025-10-16 14:53:33.754  INFO 2152 --- [http-nio-8080-exec-4] com.callcenter.service.AuthService       : User login attempt: agente1
+2025-10-16 14:53:34.031  INFO 2152 --- [http-nio-8080-exec-4] com.callcenter.service.AuthService       : User logged in successfully: agente1
+2025-10-16 14:53:34.032  INFO 2152 --- [http-nio-8080-exec-4] c.callcenter.controller.AuthController   : Login successful for user: agente1
+2025-10-16 15:04:43.480  INFO 2152 --- [MessageBroker-5] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 6], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 2], sockJsScheduler[pool size = 12, active threads = 1, queued tasks = 4, completed tasks = 1190]
+2025-10-16 15:34:43.486  INFO 2152 --- [MessageBroker-7] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[0 current WS(0)-HttpStream(0)-HttpPoll(0), 1 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(1)-CONNECTED(1)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 6], outboundChannel[pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 2], sockJsScheduler[pool size = 12, active threads = 1, queued tasks = 4, completed tasks = 2568]
+2025-10-16 15:49:19.022  INFO 2152 --- [SpringApplicationShutdownHook] org.springframework.web.SimpLogging      : Stopping...
+2025-10-16 15:49:19.024  INFO 2152 --- [SpringApplicationShutdownHook] org.springframework.web.SimpLogging      : BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@f919a20]]
+2025-10-16 15:49:19.024  INFO 2152 --- [SpringApplicationShutdownHook] org.springframework.web.SimpLogging      : Stopped.
