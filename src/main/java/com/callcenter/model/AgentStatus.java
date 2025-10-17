@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "agent_status")
+@Table(name = "estado_agente")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,7 +19,7 @@ public class AgentStatus {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "agent_id", nullable = false)
+    @JoinColumn(name = "agente_id", nullable = false)
     private User agent;
 
     @Column(nullable = false, length = 20)
@@ -27,16 +27,16 @@ public class AgentStatus {
     private Status status;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "campaign_id")
+    @JoinColumn(name = "campana_id")
     private Campaign campaign;
 
-    @Column(name = "start_time", nullable = false)
+    @Column(name = "hora_inicio", nullable = false)
     private LocalDateTime startTime = LocalDateTime.now();
 
-    @Column(name = "end_time")
+    @Column(name = "hora_fin")
     private LocalDateTime endTime;
 
-    @Column(length = 100)
+    @Column(name = "razon", length = 100)
     private String reason;
 
     public enum Status {

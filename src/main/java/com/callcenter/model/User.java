@@ -10,7 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "users")
+@Table(name = "usuarios")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,37 +20,37 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false, length = 50)
+    @Column(name = "nombre_usuario", unique = true, nullable = false, length = 50)
     private String username;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "contrasena", nullable = false, length = 255)
     private String password;
 
     @Column(unique = true, nullable = false, length = 100)
     private String email;
 
-    @Column(name = "first_name", length = 50)
+    @Column(name = "nombre", length = 50)
     private String firstName;
 
-    @Column(name = "last_name", length = 50)
+    @Column(name = "apellido", length = 50)
     private String lastName;
 
-    @Column(nullable = false, length = 20)
+    @Column(name = "rol", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private UserRole role;
 
-    @Column(name = "sip_extension", length = 20)
+    @Column(name = "extension_sip", length = 20)
     private String sipExtension;
 
-    @Column(nullable = false)
+    @Column(name = "activo", nullable = false)
     private Boolean active = true;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at")
+    @Column(name = "actualizado_en")
     private LocalDateTime updatedAt;
 
     public enum UserRole {

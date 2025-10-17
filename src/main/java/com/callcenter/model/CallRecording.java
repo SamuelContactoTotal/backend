@@ -9,7 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "call_recordings")
+@Table(name = "grabaciones_llamada")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,25 +20,25 @@ public class CallRecording {
     private Long id;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "call_id", unique = true, nullable = false)
+    @JoinColumn(name = "llamada_id", unique = true, nullable = false)
     private Call call;
 
-    @Column(name = "file_path", nullable = false, length = 255)
+    @Column(name = "ruta_archivo", nullable = false, length = 255)
     private String filePath;
 
-    @Column(name = "file_size")
+    @Column(name = "tamano_archivo")
     private Long fileSize;
 
-    @Column
+    @Column(name = "duracion")
     private Integer duration;
 
-    @Column(length = 10)
+    @Column(name = "formato", length = 10)
     private String format;
 
-    @Column(name = "sample_rate")
+    @Column(name = "tasa_muestreo")
     private Integer sampleRate;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 }

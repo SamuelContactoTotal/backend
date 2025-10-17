@@ -10,7 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "contacts")
+@Table(name = "contactos")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,16 +21,16 @@ public class Contact {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "campaign_id", nullable = false)
+    @JoinColumn(name = "campana_id", nullable = false)
     private Campaign campaign;
 
-    @Column(name = "first_name", length = 50)
+    @Column(name = "nombre", length = 50)
     private String firstName;
 
-    @Column(name = "last_name", length = 50)
+    @Column(name = "apellido", length = 50)
     private String lastName;
 
-    @Column(name = "phone_number", nullable = false, length = 20)
+    @Column(name = "numero_telefono", nullable = false, length = 20)
     private String phoneNumber;
 
     @Column(length = 100)
@@ -40,27 +40,27 @@ public class Contact {
     @Enumerated(EnumType.STRING)
     private ContactStatus status = ContactStatus.PENDING;
 
-    @Column(name = "last_call_date")
+    @Column(name = "fecha_ultima_llamada")
     private LocalDateTime lastCallDate;
 
-    @Column
+    @Column(name = "intentos")
     private Integer attempts = 0;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "notas", columnDefinition = "TEXT")
     private String notes;
 
-    @Column(name = "schedule_callback")
+    @Column(name = "programar_devolucion")
     private LocalDateTime scheduleCallback;
 
-    @Column(name = "time_zone", length = 50)
+    @Column(name = "zona_horaria", length = 50)
     private String timeZone;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at")
+    @Column(name = "actualizado_en")
     private LocalDateTime updatedAt;
 
     public enum ContactStatus {

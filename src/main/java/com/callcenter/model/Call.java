@@ -9,7 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "calls")
+@Table(name = "llamadas")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,60 +19,60 @@ public class Call {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "call_id", unique = true, nullable = false, length = 100)
+    @Column(name = "id_llamada", unique = true, nullable = false, length = 100)
     private String callId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "contact_id")
+    @JoinColumn(name = "contacto_id")
     private Contact contact;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "agent_id")
+    @JoinColumn(name = "agente_id")
     private User agent;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "campaign_id")
+    @JoinColumn(name = "campana_id")
     private Campaign campaign;
 
-    @Column(name = "phone_number", nullable = false, length = 20)
+    @Column(name = "numero_telefono", nullable = false, length = 20)
     private String phoneNumber;
 
     @Column(nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private CallStatus status;
 
-    @Column(length = 50)
+    @Column(name = "disposicion", length = 50)
     private String disposition;
 
-    @Column(name = "start_time")
+    @Column(name = "hora_inicio")
     private LocalDateTime startTime;
 
-    @Column(name = "answer_time")
+    @Column(name = "hora_respuesta")
     private LocalDateTime answerTime;
 
-    @Column(name = "end_time")
+    @Column(name = "hora_fin")
     private LocalDateTime endTime;
 
-    @Column
+    @Column(name = "duracion")
     private Integer duration;
 
-    @Column(name = "talk_duration")
+    @Column(name = "duracion_conversacion")
     private Integer talkDuration;
 
-    @Column(name = "recording_path", length = 255)
+    @Column(name = "ruta_grabacion", length = 255)
     private String recordingPath;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "notas", columnDefinition = "TEXT")
     private String notes;
 
-    @Column(name = "sip_call_id", length = 200)
+    @Column(name = "id_llamada_sip", length = 200)
     private String sipCallId;
 
-    @Column(name = "hangup_cause", length = 100)
+    @Column(name = "causa_colgado", length = 100)
     private String hangupCause;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     public enum CallStatus {

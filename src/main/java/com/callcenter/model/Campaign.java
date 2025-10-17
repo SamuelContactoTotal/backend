@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "campaigns")
+@Table(name = "campanas")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,48 +21,48 @@ public class Campaign {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "nombre", nullable = false, length = 100)
     private String name;
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "descripcion", columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private CampaignStatus status;
 
-    @Column(name = "dial_mode", nullable = false, length = 20)
+    @Column(name = "modo_marcado", nullable = false, length = 20)
     @Enumerated(EnumType.STRING)
     private DialMode dialMode;
 
-    @Column(name = "start_date")
+    @Column(name = "fecha_inicio")
     private LocalDateTime startDate;
 
-    @Column(name = "end_date")
+    @Column(name = "fecha_fin")
     private LocalDateTime endDate;
 
-    @Column(name = "max_attempts")
+    @Column(name = "intentos_maximos")
     private Integer maxAttempts = 3;
 
-    @Column(name = "retry_interval")
+    @Column(name = "intervalo_reintento")
     private Integer retryInterval = 60;
 
-    @Column(name = "caller_id", length = 20)
+    @Column(name = "id_llamante", length = 20)
     private String callerId;
 
-    @Column(precision = 3, scale = 2)
+    @Column(name = "agresividad", precision = 3, scale = 2)
     private BigDecimal aggressiveness = new BigDecimal("1.20");
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "created_by")
+    @JoinColumn(name = "creado_por")
     private User createdBy;
 
     @CreationTimestamp
-    @Column(name = "created_at", nullable = false, updatable = false)
+    @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at")
+    @Column(name = "actualizado_en")
     private LocalDateTime updatedAt;
 
     public enum CampaignStatus {
