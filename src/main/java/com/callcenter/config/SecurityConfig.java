@@ -57,10 +57,12 @@ public class SecurityConfig {
         configuration.setAllowedOriginPatterns(Arrays.asList(
             "http://localhost:4200",
             "http://192.168.1.33:4200",
-                "https://discador.netlify.app",
-                "https://unfailed-controvertibly-lovie.ngrok-free.dev",
+            "https://discador.netlify.app",
+            "https://unfailed-controvertibly-lovie.ngrok-free.dev",
             "https://*.ngrok-free.dev",
-            "https://*.ngrok-free.app"
+            "https://*.ngrok-free.app",
+            "http://cobranza.contactototal.com.pe",
+            "https://cobranza.contactototal.com.pe"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
