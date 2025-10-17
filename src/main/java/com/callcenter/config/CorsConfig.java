@@ -14,9 +14,11 @@ public class CorsConfig implements WebMvcConfigurer {
                     "http://localhost:*",
                     "http://192.168.*.*:*",
                     "https://*.netlify.app",
-                        "https://unfailed-controvertibly-lovie.ngrok-free.dev",
+                    "https://unfailed-controvertibly-lovie.ngrok-free.dev",
                     "https://discador.netlify.app",
-                    "https://*.ngrok-free.app"
+                    "https://*.ngrok-free.app",
+                    "http://cobranza.contactototal.com.pe",
+                    "https://cobranza.contactototal.com.pe"
                 )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
