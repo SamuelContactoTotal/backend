@@ -70,8 +70,7 @@ freeswitch:
 
 # WebSocket Configuration
 websocket:
-  allowed-origins: ${WS_ALLOWED_ORIGINS:http://localhost:4200,http://192.168.1.33:4200,https://discador.netlify.app,http://cobranza.contactototal.com.pe,h
-    ttps://cobranza.contactototal.com.pe}
+  allowed-origins: ${WS_ALLOWED_ORIGINS:http://localhost:4200,http://192.168.1.33:4200,https://discador.netlify.app,http://cobranza.contactototal.com.pe,https://cobranza.contactototal.com.pe}
 
 # Logging Configuration
 logging:
