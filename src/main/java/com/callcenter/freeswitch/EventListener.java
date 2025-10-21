@@ -22,12 +22,20 @@ public class EventListener {
         listening = true;
         logger.info("Started listening for FreeSWITCH events");
 
-        // Add event listener callback
-        client.addEventListener((ctx, event) -> {
-            try {
-                processEventAsync(event);
-            } catch (Exception e) {
-                logger.error("Error processing event", e);
+        // Add event listener with anonymous class implementation
+        client.addEventListener(new org.freeswitch.esl.client.IEslEventListener() {
+            @Override
+            public void eventReceived(org.freeswitch.esl.client.transport.CommandResponse ctx, EslEvent event) {
+                try {
+                    processEventAsync(event);
+                } catch (Exception e) {
+                    logger.error("Error processing event", e);
+                }
+            }
+
+            @Override
+            public void backgroundJobResultReceived(org.freeswitch.esl.client.transport.CommandResponse ctx, EslEvent event) {
+                logger.debug("Background job result received: {}", event.getEventName());
             }
         });
 
