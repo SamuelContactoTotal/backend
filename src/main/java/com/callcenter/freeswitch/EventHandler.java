@@ -69,7 +69,7 @@ public class EventHandler {
                 ActiveCallDTO activeCall = ActiveCallDTO.builder()
                     .callUuid(uuid)
                     .agentExtension(agentExtension)
-                    .agentName(agentOpt.map(u -> u.getNombre() + " " + u.getApellido()).orElse("Unknown"))
+                    .agentName(agentOpt.map(u -> u.getFirstName() + " " + u.getLastName()).orElse("Unknown"))
                     .clientNumber(agentExtension.equals(callerNumber) ? destinationNumber : callerNumber)
                     .callDirection("outbound".equalsIgnoreCase(direction) ? "OUTBOUND" : "INBOUND")
                     .callState("DIALING")

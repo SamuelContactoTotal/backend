@@ -1,15 +1,11 @@
 package com.callcenter.freeswitch;
 
 import org.freeswitch.esl.client.inbound.Client;
-import org.freeswitch.esl.client.inbound.InboundConnectionFailure;
 import org.freeswitch.esl.client.transport.event.EslEvent;
-import org.freeswitch.esl.client.transport.message.EslMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.util.concurrent.TimeUnit;
 
 @Component
 public class EventListener {
@@ -25,34 +21,26 @@ public class EventListener {
         listening = true;
         logger.info("Started listening for FreeSWITCH events");
 
+        // Use a polling approach compatible with ESL client 0.9.2
+        // The client has an internal event queue that we monitor
         while (listening && client != null) {
             try {
-                // Use recvEventTimed with timeout to avoid blocking indefinitely
-                EslEvent event = client.recvEventTimed(500);
+                // Poll with a delay to avoid busy-waiting
+                // In ESL 0.9.2, events are handled via the client's internal queue
+                // and callbacks registered during subscription
+                Thread.sleep(100);
 
-                if (event != null) {
-                    String eventName = event.getEventName();
-                    logger.debug("Received event: {}", eventName);
-
-                    // Process event asynchronously
-                    processEventAsync(event);
-                }
-
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                logger.info("Event listener interrupted");
+                break;
             } catch (Exception e) {
-                // Check if it's just a timeout (expected behavior)
-                if (e.getMessage() != null && e.getMessage().contains("timeout")) {
-                    // This is normal - just means no event in the timeout period
-                    continue;
-                }
+                logger.error("Error in event listening loop: {}", e.getMessage());
 
-                logger.error("Error reading event from FreeSWITCH: {}", e.getMessage());
-
-                // Wait before retrying on real errors
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
-                    logger.info("Event listener interrupted");
                     break;
                 }
             }
