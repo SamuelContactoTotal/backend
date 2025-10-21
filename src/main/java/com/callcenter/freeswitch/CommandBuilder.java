@@ -181,6 +181,56 @@ public class CommandBuilder {
     }
 
     /**
+     * Build eavesdrop command for SPY mode (Vigía)
+     * Admin listens to both agent and client, but cannot be heard
+     */
+    public String buildSpyCommand(String targetCallUuid, String adminExtension) {
+        // eavesdrop <uuid> [<require_group>] [<flags>]
+        return String.format("eavesdrop %s", targetCallUuid);
+    }
+
+    /**
+     * Build eavesdrop command for WHISPER mode (Susurro)
+     * Admin can speak to agent only, client cannot hear admin
+     */
+    public String buildWhisperCommand(String targetCallUuid, String adminExtension) {
+        // For whisper mode, we need to use specific flags
+        return String.format("eavesdrop %s whisper", targetCallUuid);
+    }
+
+    /**
+     * Build uuid_bridge command for BARGE mode (Tripartita)
+     * Admin joins as full participant - everyone hears everyone
+     */
+    public String buildBargeCommand(String adminCallUuid, String targetCallUuid) {
+        // Bridge admin's call directly into the target call
+        return String.format("uuid_bridge %s %s", adminCallUuid, targetCallUuid);
+    }
+
+    /**
+     * Build originate command to call admin for monitoring
+     * Creates admin's leg before connecting to target call
+     */
+    public String buildOriginateMonitorCommand(String adminExtension, String targetUuid, String mode) {
+        StringBuilder command = new StringBuilder("originate ");
+
+        // Call admin's extension
+        command.append("user/").append(adminExtension);
+
+        // Application depends on mode
+        if ("spy".equalsIgnoreCase(mode)) {
+            command.append(" &eavesdrop(").append(targetUuid).append(")");
+        } else if ("whisper".equalsIgnoreCase(mode)) {
+            command.append(" &eavesdrop(").append(targetUuid).append(" whisper)");
+        } else if ("barge".equalsIgnoreCase(mode)) {
+            // For barge, we'll bridge after answering
+            command.append(" &park()");
+        }
+
+        return command.toString();
+    }
+
+    /**
      * Create default variables map
      */
     public Map<String, String> createVariablesMap() {

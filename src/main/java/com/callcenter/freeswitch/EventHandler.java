@@ -1,7 +1,11 @@
 package com.callcenter.freeswitch;
 
+import com.callcenter.dto.ActiveCallDTO;
 import com.callcenter.model.Call;
+import com.callcenter.model.User;
 import com.callcenter.repository.CallRepository;
+import com.callcenter.repository.UserRepository;
+import com.callcenter.service.ActiveCallService;
 import com.callcenter.service.WebSocketService;
 import org.freeswitch.esl.client.transport.event.EslEvent;
 import org.slf4j.Logger;
@@ -22,6 +26,12 @@ public class EventHandler {
     private CallRepository callRepository;
 
     @Autowired
+    private ActiveCallService activeCallService;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
     private WebSocketService webSocketService;
 
     public void handleChannelCreate(EslEvent event) {
@@ -30,10 +40,12 @@ public class EventHandler {
             String uuid = headers.get("Unique-ID");
             String callerNumber = headers.get("Caller-Caller-ID-Number");
             String destinationNumber = headers.get("Caller-Destination-Number");
+            String direction = headers.get("Call-Direction");
 
-            logger.info("CHANNEL_CREATE - UUID: {}, From: {}, To: {}", uuid, callerNumber, destinationNumber);
+            logger.info("CHANNEL_CREATE - UUID: {}, From: {}, To: {}, Direction: {}",
+                uuid, callerNumber, destinationNumber, direction);
 
-            // Find call by UUID
+            // Find call by UUID in database
             Optional<Call> callOpt = callRepository.findBySipCallId(uuid);
             if (callOpt.isPresent()) {
                 Call call = callOpt.get();
@@ -45,9 +57,52 @@ public class EventHandler {
                     webSocketService.notifyCallEvent(call.getCallId(), "CALL_DIALING", call);
                 }
             }
+
+            // Add to active calls for admin monitoring
+            // Try to identify agent extension from caller or destination
+            String agentExtension = identifyAgentExtension(callerNumber, destinationNumber);
+
+            if (agentExtension != null) {
+                // Get agent info
+                Optional<User> agentOpt = userRepository.findBySipExtension(agentExtension);
+
+                ActiveCallDTO activeCall = ActiveCallDTO.builder()
+                    .callUuid(uuid)
+                    .agentExtension(agentExtension)
+                    .agentName(agentOpt.map(u -> u.getNombre() + " " + u.getApellido()).orElse("Unknown"))
+                    .clientNumber(agentExtension.equals(callerNumber) ? destinationNumber : callerNumber)
+                    .callDirection("outbound".equalsIgnoreCase(direction) ? "OUTBOUND" : "INBOUND")
+                    .callState("DIALING")
+                    .startTime(LocalDateTime.now())
+                    .duration(0L)
+                    .isBeingMonitored(false)
+                    .build();
+
+                activeCallService.addCall(activeCall);
+                logger.info("Added active call to monitoring: {}", uuid);
+            }
         } catch (Exception e) {
             logger.error("Error handling CHANNEL_CREATE event", e);
         }
+    }
+
+    /**
+     * Try to identify which party is the agent based on extension pattern
+     */
+    private String identifyAgentExtension(String callerNumber, String destinationNumber) {
+        // Agent extensions are typically 4 digits (1001, 1002, etc.)
+        if (isAgentExtension(callerNumber)) {
+            return callerNumber;
+        }
+        if (isAgentExtension(destinationNumber)) {
+            return destinationNumber;
+        }
+        return null;
+    }
+
+    private boolean isAgentExtension(String number) {
+        // Check if number matches agent extension pattern (1001-1999)
+        return number != null && number.matches("1[0-9]{3}");
     }
 
     public void handleChannelAnswer(EslEvent event) {
@@ -58,7 +113,7 @@ public class EventHandler {
 
             logger.info("CHANNEL_ANSWER - UUID: {}, Answer-State: {}", uuid, answerState);
 
-            // Find call by UUID
+            // Update database
             Optional<Call> callOpt = callRepository.findBySipCallId(uuid);
             if (callOpt.isPresent()) {
                 Call call = callOpt.get();
@@ -68,11 +123,14 @@ public class EventHandler {
 
                 // Notify via WebSocket
                 webSocketService.notifyCallEvent(call.getCallId(), "CALL_ANSWERED", call);
-
-                // If this is a predictive dialer call, it will be handled by the dialer service
             } else {
-                logger.debug("No call found for UUID: {}", uuid);
+                logger.debug("No call found in database for UUID: {}", uuid);
             }
+
+            // Update active call for admin monitoring
+            activeCallService.updateCallState(uuid, "ANSWERED");
+            logger.info("Updated active call state to ANSWERED: {}", uuid);
+
         } catch (Exception e) {
             logger.error("Error handling CHANNEL_ANSWER event", e);
         }
@@ -89,7 +147,7 @@ public class EventHandler {
             logger.info("CHANNEL_HANGUP - UUID: {}, Cause: {}, Duration: {}, Billsec: {}",
                     uuid, hangupCause, duration, billsec);
 
-            // Find call by UUID
+            // Update database
             Optional<Call> callOpt = callRepository.findBySipCallId(uuid);
             if (callOpt.isPresent()) {
                 Call call = callOpt.get();
@@ -133,6 +191,11 @@ public class EventHandler {
                     webSocketService.sendToUser(call.getAgentId(), "CALL_ENDED", call);
                 }
             }
+
+            // Remove from active calls for admin monitoring
+            activeCallService.removeCall(uuid);
+            logger.info("Removed active call from monitoring: {}", uuid);
+
         } catch (Exception e) {
             logger.error("Error handling CHANNEL_HANGUP event", e);
         }
@@ -146,7 +209,7 @@ public class EventHandler {
 
             logger.info("CHANNEL_BRIDGE - UUID: {}, Other-Leg-UUID: {}", uuid, otherLegUuid);
 
-            // Find call by UUID
+            // Update database
             Optional<Call> callOpt = callRepository.findBySipCallId(uuid);
             if (callOpt.isEmpty()) {
                 callOpt = callRepository.findBySipCallId(otherLegUuid);
@@ -165,6 +228,12 @@ public class EventHandler {
                     webSocketService.sendToUser(call.getAgentId(), "CALL_CONNECTED", call);
                 }
             }
+
+            // Update active calls to ACTIVE state
+            activeCallService.updateCallState(uuid, "ACTIVE");
+            activeCallService.updateCallState(otherLegUuid, "ACTIVE");
+            logger.info("Updated active calls to ACTIVE state");
+
         } catch (Exception e) {
             logger.error("Error handling CHANNEL_BRIDGE event", e);
         }

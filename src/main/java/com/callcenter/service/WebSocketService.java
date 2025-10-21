@@ -143,4 +143,51 @@ public class WebSocketService {
             logger.error("Error notifying statistics update", e);
         }
     }
+
+    /**
+     * Generic method to send to a topic
+     * Used by other services like ActiveCallService
+     */
+    public void sendToTopic(String topic, Object payload) {
+        try {
+            messagingTemplate.convertAndSend(topic, payload);
+            logger.debug("Sent message to topic: {}", topic);
+        } catch (Exception e) {
+            logger.error("Error sending message to topic: {}", topic, e);
+        }
+    }
+
+    /**
+     * Notify admin dashboard about active call update
+     */
+    public void notifyAdminCallUpdate(Object callData) {
+        try {
+            Map<String, Object> message = new HashMap<>();
+            message.put("type", "ACTIVE_CALL_UPDATE");
+            message.put("data", callData);
+            message.put("timestamp", System.currentTimeMillis());
+
+            messagingTemplate.convertAndSend("/topic/admin/calls", message);
+            logger.debug("Notified admin call update");
+        } catch (Exception e) {
+            logger.error("Error notifying admin call update", e);
+        }
+    }
+
+    /**
+     * Notify admin dashboard about monitoring event
+     */
+    public void notifyAdminMonitoringEvent(String eventType, Object eventData) {
+        try {
+            Map<String, Object> message = new HashMap<>();
+            message.put("type", eventType);
+            message.put("data", eventData);
+            message.put("timestamp", System.currentTimeMillis());
+
+            messagingTemplate.convertAndSend("/topic/admin/monitoring", message);
+            logger.debug("Notified admin monitoring event: {}", eventType);
+        } catch (Exception e) {
+            logger.error("Error notifying admin monitoring event", e);
+        }
+    }
 }

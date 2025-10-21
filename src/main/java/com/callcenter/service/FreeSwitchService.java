@@ -259,4 +259,112 @@ public class FreeSwitchService {
     public boolean isConnected() {
         return eslClient.isConnected();
     }
+
+    /**
+     * SPY MODE (Vigía) - Admin listens to call, cannot be heard
+     * Admin hears both agent and client, but they don't hear admin
+     */
+    public String spyCall(String targetCallUuid, String adminExtension) {
+        try {
+            String adminUuid = UUID.randomUUID().toString();
+            String command = commandBuilder.buildOriginateMonitorCommand(adminExtension, targetCallUuid, "spy");
+
+            logger.info("Starting SPY monitoring: Admin {} -> Call {}", adminExtension, targetCallUuid);
+            String jobId = eslClient.sendBgApiCommand(command);
+            logger.debug("Spy job ID: {}", jobId);
+
+            return adminUuid;
+        } catch (Exception e) {
+            logger.error("Error starting spy mode", e);
+            throw new FreeSwitchException("Failed to start spy mode: " + e.getMessage());
+        }
+    }
+
+    /**
+     * WHISPER MODE (Susurro) - Admin speaks to agent only
+     * Admin hears everyone, agent hears admin, client doesn't hear admin
+     */
+    public String whisperCall(String targetCallUuid, String adminExtension) {
+        try {
+            String adminUuid = UUID.randomUUID().toString();
+            String command = commandBuilder.buildOriginateMonitorCommand(adminExtension, targetCallUuid, "whisper");
+
+            logger.info("Starting WHISPER monitoring: Admin {} -> Call {}", adminExtension, targetCallUuid);
+            String jobId = eslClient.sendBgApiCommand(command);
+            logger.debug("Whisper job ID: {}", jobId);
+
+            return adminUuid;
+        } catch (Exception e) {
+            logger.error("Error starting whisper mode", e);
+            throw new FreeSwitchException("Failed to start whisper mode: " + e.getMessage());
+        }
+    }
+
+    /**
+     * BARGE MODE (Tripartita) - Admin joins as full participant
+     * Everyone hears everyone (admin, agent, client)
+     */
+    public String bargeCall(String targetCallUuid, String adminExtension) {
+        try {
+            String adminUuid = UUID.randomUUID().toString();
+            String command = commandBuilder.buildOriginateMonitorCommand(adminExtension, targetCallUuid, "barge");
+
+            logger.info("Starting BARGE monitoring: Admin {} -> Call {}", adminExtension, targetCallUuid);
+            String jobId = eslClient.sendBgApiCommand(command);
+            logger.debug("Barge job ID: {}", jobId);
+
+            // After admin answers, we need to bridge them in
+            // This will be handled by checking when the admin leg is answered
+            // and then calling bridgeAdminCall
+
+            return adminUuid;
+        } catch (Exception e) {
+            logger.error("Error starting barge mode", e);
+            throw new FreeSwitchException("Failed to start barge mode: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Bridge admin call for BARGE mode
+     * Called after admin answers to join them into the conference
+     */
+    public void bridgeAdminCall(String adminCallUuid, String targetCallUuid) {
+        try {
+            String command = commandBuilder.buildBargeCommand(adminCallUuid, targetCallUuid);
+            logger.info("Bridging admin {} into call {}", adminCallUuid, targetCallUuid);
+
+            EslMessage response = eslClient.sendApiCommand(command);
+
+            if (response != null && response.getBodyLines() != null && !response.getBodyLines().isEmpty()) {
+                String responseBody = response.getBodyLines().get(0);
+                logger.debug("Bridge admin response: {}", responseBody);
+
+                if (responseBody.contains("ERR")) {
+                    throw new FreeSwitchException("Failed to bridge admin: " + responseBody);
+                }
+            }
+        } catch (Exception e) {
+            logger.error("Error bridging admin call", e);
+            throw new FreeSwitchException("Failed to bridge admin call: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Get all active channels (for monitoring)
+     */
+    public String getActiveChannels() {
+        try {
+            String command = commandBuilder.buildShowChannelsCommand();
+            EslMessage response = eslClient.sendApiCommand(command);
+
+            if (response != null && response.getBodyLines() != null && !response.getBodyLines().isEmpty()) {
+                return String.join("\n", response.getBodyLines());
+            }
+
+            return "No active channels";
+        } catch (Exception e) {
+            logger.error("Error getting active channels", e);
+            throw new FreeSwitchException("Failed to get active channels: " + e.getMessage());
+        }
+    }
 }
