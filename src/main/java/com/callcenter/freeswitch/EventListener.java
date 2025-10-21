@@ -25,7 +25,7 @@ public class EventListener {
         // Add event listener with anonymous class implementation
         client.addEventListener(new org.freeswitch.esl.client.IEslEventListener() {
             @Override
-            public void eventReceived(org.freeswitch.esl.client.transport.CommandResponse ctx, EslEvent event) {
+            public void eventReceived(EslEvent event) {
                 try {
                     processEventAsync(event);
                 } catch (Exception e) {
@@ -34,7 +34,7 @@ public class EventListener {
             }
 
             @Override
-            public void backgroundJobResultReceived(org.freeswitch.esl.client.transport.CommandResponse ctx, EslEvent event) {
+            public void backgroundJobResultReceived(EslEvent event) {
                 logger.debug("Background job result received: {}", event.getEventName());
             }
         });
