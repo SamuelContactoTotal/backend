@@ -62,7 +62,7 @@ freeswitch:
   esl:
     host: ${FREESWITCH_HOST:3.141.174.202}
     port: ${FREESWITCH_PORT:8021}
-    password: ${FREESWITCH_PASSWORD:JambonzR0ck$}
+    password: ${FREESWITCH_PASSWORD:ClueCon}
   verto:
     websocket-url: ${VERTO_WS_URL:ws://localhost:8081}
   ws:
