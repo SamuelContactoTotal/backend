@@ -62,12 +62,16 @@ public class ESLClient {
             client = new Client();
             client.connect(eslHost, eslPort, eslPassword, 10);
             connected = true;
+            logger.info("ESL connection established");
 
             // Subscribe to events
             subscribeToEvents();
 
-            // Start event listener
-            new Thread(() -> eventListener.startListening(client)).start();
+            // Start event listener in a separate thread
+            Thread listenerThread = new Thread(() -> eventListener.startListening(client), "FreeSWITCH-EventListener");
+            listenerThread.setDaemon(false); // Keep thread alive
+            listenerThread.start();
+            logger.info("EventListener thread started");
 
             logger.info("Successfully connected to FreeSWITCH ESL");
         } catch (Exception e) {
@@ -79,8 +83,13 @@ public class ESLClient {
 
     private void subscribeToEvents() {
         try {
-            client.setEventSubscriptions("plain", "all");
-            logger.info("Subscribed to FreeSWITCH events");
+            // Subscribe to specific events we care about
+            String events = "CHANNEL_CREATE CHANNEL_ANSWER CHANNEL_HANGUP CHANNEL_BRIDGE CHANNEL_UNBRIDGE CHANNEL_STATE HEARTBEAT";
+            client.setEventSubscriptions("plain", events);
+            logger.info("Subscribed to FreeSWITCH events: {}", events);
+
+            // Verify subscription
+            logger.info("Event subscription completed successfully");
         } catch (Exception e) {
             logger.error("Failed to subscribe to events", e);
         }

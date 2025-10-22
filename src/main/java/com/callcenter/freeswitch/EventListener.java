@@ -27,6 +27,7 @@ public class EventListener {
             @Override
             public void eventReceived(EslEvent event) {
                 try {
+                    logger.debug("Event received: {}", event.getEventName());
                     processEventAsync(event);
                 } catch (Exception e) {
                     logger.error("Error processing event", e);
@@ -38,6 +39,8 @@ public class EventListener {
                 logger.debug("Background job result received: {}", event.getEventName());
             }
         });
+
+        logger.info("EventListener registered, waiting for events...");
 
         // Keep thread alive to maintain connection
         while (listening && client != null) {
