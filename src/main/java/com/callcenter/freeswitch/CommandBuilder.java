@@ -211,28 +211,29 @@ public class CommandBuilder {
      * Build originate command to call admin for monitoring
      * Creates admin's leg before connecting to target call
      *
-     * FreeSWITCH eavesdrop flags:
-     * - No flags = SPY mode (read-only, hear both sides)
-     * - w = WHISPER mode (can talk to one side)
-     * - b = BARGE mode (can talk to both sides)
+     * FreeSWITCH eavesdrop modes:
+     * - SPY: No channel variables (read-only, hear both sides)
+     * - WHISPER: eavesdrop_whisper_bleg=true (can talk to bleg party only)
+     * - BARGE: eavesdrop_whisper_aleg=true,eavesdrop_whisper_bleg=true (can talk to both)
      */
     public String buildOriginateMonitorCommand(String adminExtension, String targetUuid, String mode) {
         StringBuilder command = new StringBuilder("originate ");
 
+        // Add channel variables based on mode
+        if ("whisper".equalsIgnoreCase(mode)) {
+            // WHISPER: Admin hears both, can speak to bleg (called party) only
+            command.append("{eavesdrop_whisper_bleg=true}");
+        } else if ("barge".equalsIgnoreCase(mode)) {
+            // BARGE: Admin hears both, both parties hear admin (three-way call)
+            command.append("{eavesdrop_whisper_aleg=true,eavesdrop_whisper_bleg=true}");
+        }
+        // SPY mode: No channel variables needed (default behavior)
+
         // Call admin's extension
         command.append("user/").append(adminExtension);
 
-        // Application depends on mode
-        if ("spy".equalsIgnoreCase(mode)) {
-            // SPY: Admin hears both, cannot be heard
-            command.append(" &eavesdrop(").append(targetUuid).append(")");
-        } else if ("whisper".equalsIgnoreCase(mode)) {
-            // WHISPER: Admin hears both, can speak to agent only (use 'w' flag)
-            command.append(" &eavesdrop(").append(targetUuid).append(",w)");
-        } else if ("barge".equalsIgnoreCase(mode)) {
-            // BARGE: Admin hears both, both hear admin (use 'b' flag)
-            command.append(" &eavesdrop(").append(targetUuid).append(",b)");
-        }
+        // Execute eavesdrop application
+        command.append(" &eavesdrop(").append(targetUuid).append(")");
 
         return command.toString();
     }
