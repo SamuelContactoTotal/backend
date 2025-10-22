@@ -12,6 +12,7 @@ import org.freeswitch.esl.client.transport.event.EslEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -36,6 +37,7 @@ public class EventHandler {
     private WebSocketService webSocketService;
 
     @Autowired
+    @Lazy
     private FreeSwitchService freeSwitchService;
 
     public void handleChannelCreate(EslEvent event) {
