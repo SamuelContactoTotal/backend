@@ -6,6 +6,7 @@ import com.callcenter.model.User;
 import com.callcenter.repository.CallRepository;
 import com.callcenter.repository.UserRepository;
 import com.callcenter.service.ActiveCallService;
+import com.callcenter.service.FreeSwitchService;
 import com.callcenter.service.WebSocketService;
 import org.freeswitch.esl.client.transport.event.EslEvent;
 import org.slf4j.Logger;
@@ -33,6 +34,9 @@ public class EventHandler {
 
     @Autowired
     private WebSocketService webSocketService;
+
+    @Autowired
+    private FreeSwitchService freeSwitchService;
 
     public void handleChannelCreate(EslEvent event) {
         try {
@@ -209,6 +213,15 @@ public class EventHandler {
 
             logger.info("CHANNEL_BRIDGE - UUID: {}, Other-Leg-UUID: {}", uuid, otherLegUuid);
 
+            // Start automatic recording for all calls
+            String recordingPath = generateRecordingPath(uuid);
+            try {
+                freeSwitchService.startRecording(uuid, recordingPath);
+                logger.info("Started automatic recording for UUID: {} at path: {}", uuid, recordingPath);
+            } catch (Exception e) {
+                logger.error("Failed to start recording for UUID: {}", uuid, e);
+            }
+
             // Update database
             Optional<Call> callOpt = callRepository.findBySipCallId(uuid);
             if (callOpt.isEmpty()) {
@@ -218,6 +231,7 @@ public class EventHandler {
             if (callOpt.isPresent()) {
                 Call call = callOpt.get();
                 call.setStatus(Call.CallStatus.CONNECTED);
+                call.setRecordingPath(recordingPath);
                 callRepository.save(call);
 
                 // Notify via WebSocket
@@ -237,6 +251,18 @@ public class EventHandler {
         } catch (Exception e) {
             logger.error("Error handling CHANNEL_BRIDGE event", e);
         }
+    }
+
+    /**
+     * Generate recording path for automatic recording
+     */
+    private String generateRecordingPath(String uuid) {
+        LocalDateTime now = LocalDateTime.now();
+        return String.format("/var/recordings/%d/%02d/%02d/%s.wav",
+                now.getYear(),
+                now.getMonthValue(),
+                now.getDayOfMonth(),
+                uuid);
     }
 
     public void handleChannelUnbridge(EslEvent event) {
