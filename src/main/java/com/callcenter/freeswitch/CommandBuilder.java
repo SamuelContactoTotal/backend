@@ -210,6 +210,11 @@ public class CommandBuilder {
     /**
      * Build originate command to call admin for monitoring
      * Creates admin's leg before connecting to target call
+     *
+     * FreeSWITCH eavesdrop flags:
+     * - No flags = SPY mode (read-only, hear both sides)
+     * - w = WHISPER mode (can talk to one side)
+     * - b = BARGE mode (can talk to both sides)
      */
     public String buildOriginateMonitorCommand(String adminExtension, String targetUuid, String mode) {
         StringBuilder command = new StringBuilder("originate ");
@@ -219,12 +224,14 @@ public class CommandBuilder {
 
         // Application depends on mode
         if ("spy".equalsIgnoreCase(mode)) {
+            // SPY: Admin hears both, cannot be heard
             command.append(" &eavesdrop(").append(targetUuid).append(")");
         } else if ("whisper".equalsIgnoreCase(mode)) {
-            command.append(" &eavesdrop(").append(targetUuid).append(" whisper)");
+            // WHISPER: Admin hears both, can speak to agent only (use 'w' flag)
+            command.append(" &eavesdrop(").append(targetUuid).append(",w)");
         } else if ("barge".equalsIgnoreCase(mode)) {
-            // For barge, we'll bridge after answering
-            command.append(" &park()");
+            // BARGE: Admin hears both, both hear admin (use 'b' flag)
+            command.append(" &eavesdrop(").append(targetUuid).append(",b)");
         }
 
         return command.toString();
